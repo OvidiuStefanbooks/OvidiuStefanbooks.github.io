@@ -266,3 +266,5 @@ dialog::backdrop{background:rgba(3,5,10,.82);backdrop-filter:blur(6px)}
 .band--hannah .book__cover:hover img{box-shadow:0 22px 46px rgba(0,0,0,.6),0 0 0 1px #9fb8d3}
 .stores--apple .store:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;gap:.5rem;justify-content:center}
 @media (min-width:640px){.stores--apple{grid-template-columns:repeat(5,minmax(0,1fr))}.stores--apple .store:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column;gap:.1rem}}
+.band--blackwood{--accent:#c9a0a8;position:relative;background:radial-gradient(700px 400px at 12% 0,rgba(110,20,40,.32),transparent 65%),radial-gradient(600px 380px at 100% 100%,rgba(212,175,55,.08),transparent 65%),linear-gradient(180deg,#0d0507,#1b0a10 55%,#0d0507)}
+.band--blackwood .band__head p{color:#c9b0b6}
