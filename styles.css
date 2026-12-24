@@ -268,3 +268,15 @@ dialog::backdrop{background:rgba(3,5,10,.82);backdrop-filter:blur(6px)}
 @media (min-width:640px){.stores--apple{grid-template-columns:repeat(5,minmax(0,1fr))}.stores--apple .store:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column;gap:.1rem}}
 .band--blackwood{--accent:#c9a0a8;position:relative;background:radial-gradient(700px 400px at 12% 0,rgba(110,20,40,.32),transparent 65%),radial-gradient(600px 380px at 100% 100%,rgba(212,175,55,.08),transparent 65%),linear-gradient(180deg,#0d0507,#1b0a10 55%,#0d0507)}
 .band--blackwood .band__head p{color:#c9b0b6}
+
+/* DI Hannah Walsh box set: full-width feature under the six books */
+#hannah-walsh .feature--boxset{margin-top:clamp(1.6rem,4vw,2.8rem);background:linear-gradient(135deg,rgba(159,184,211,.08),rgba(212,175,55,.05));border-color:rgba(212,175,55,.38);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+#hannah-walsh .feature--boxset .eyebrow{color:var(--gold-light)}
+#hannah-walsh .feature--boxset .feature__tag{font:italic 500 1.15rem/1.4 var(--serif);color:#c9dbee;margin:.5rem 0 1rem}
+#hannah-walsh .feature--boxset p{color:#c7d3e0}
+#hannah-walsh .feature--boxset .feature__cover{width:min(280px,66vw)}
+#hannah-walsh .feature--boxset .actions{align-items:center}
+#hannah-walsh .feature--boxset .btn--ghost{color:var(--gold-light);border-color:var(--gold)}
+#hannah-walsh .feature--boxset .link-btn{margin-top:0;margin-left:.3rem}
+@media (min-width:860px){#hannah-walsh .feature--boxset{grid-template-columns:280px 1fr}}
+@media (max-width:520px){#hannah-walsh .feature--boxset .link-btn{margin-left:0;width:100%;text-align:center}}
