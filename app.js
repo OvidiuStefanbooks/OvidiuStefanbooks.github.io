@@ -317,3 +317,32 @@ const DATA = {"books":[{"id":"the-third-elena","asin":"B0HSL3SGYR","title":"The 
   } else Array.prototype.forEach.call(rv, function (n) { n.classList.add("in"); });
   var yr = document.getElementById("year"); if (yr) yr.textContent = String(new Date().getFullYear());
 })();
+
+/* polish-nav-current: mark the section in view, and keep Escape closing the book dialog */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+  function mark() {
+    var header = document.querySelector('.site-header');
+    var offset = (header ? header.getBoundingClientRect().height : 68) + 28;
+    var current = null;
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (el.getBoundingClientRect().top - offset <= 8) current = id;
+    });
+    if (window.scrollY < 80) current = null;
+    links.forEach(function (a) {
+      var on = current && a.getAttribute('href') === '#' + current;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var dlg = document.getElementById('book-dialog');
+    if (dlg && dlg.open) dlg.close();
+  });
+})();
